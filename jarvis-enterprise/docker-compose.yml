@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: jarvis-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      # JWT Configuration
+      - SECRET_KEY=${SECRET_KEY:-your-secret-key-change-this-in-production}
+      - ALGORITHM=HS256
+      - ACCESS_TOKEN_EXPIRE_MINUTES=1440
+      
+      # Pinecone Configuration
+      - PINECONE_API_KEY=${PINECONE_API_KEY}
+      - PINECONE_ENVIRONMENT=${PINECONE_ENVIRONMENT:-gcp-starter}
+      - PINECONE_INDEX_NAME=${PINECONE_INDEX_NAME:-jarvis-knowledge}
+      
+      # Ollama Configuration (host.docker.internal for Docker Desktop)
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-llama3}
+      
+      # Database Configuration
+      - DATABASE_URL=sqlite:////app/data/jarvis.db
+    
+    volumes:
+      # Persist database across container restarts
+      - ./backend/data:/app/data
+      # Optional: mount code for development (hot reload)
+      # - ./backend:/app
+    
+    networks:
+      - jarvis-network
+    
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  jarvis-network:
+    driver: bridge
+
+volumes:
+  backend-data:

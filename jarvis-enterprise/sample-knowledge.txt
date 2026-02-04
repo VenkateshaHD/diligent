@@ -1,0 +1,65 @@
+# Sample test document for uploading to the knowledge base
+
+# Enterprise AI Best Practices
+
+## Introduction
+This document outlines best practices for implementing enterprise-grade AI assistants.
+
+## Key Components
+
+### 1. Retrieval Augmented Generation (RAG)
+RAG combines the power of large language models with external knowledge sources. This approach allows AI systems to:
+- Access up-to-date information
+- Provide factual, grounded responses
+- Scale knowledge without retraining
+
+### 2. Vector Databases
+Vector databases like Pinecone enable semantic search:
+- Store high-dimensional embeddings
+- Perform similarity searches efficiently
+- Support metadata filtering
+
+### 3. Self-Hosted LLMs
+Benefits of self-hosted models:
+- Data privacy and security
+- Cost control for high-volume usage
+- Customization possibilities
+- No API rate limits
+
+## Implementation Strategies
+
+### Chunking Strategy
+When processing documents:
+- Split into 500-character chunks
+- Use 50-character overlap
+- Maintain context across chunks
+
+### Embedding Models
+Choose embedding models based on:
+- Dimensionality (384-1536)
+- Speed vs accuracy tradeoffs
+- Domain-specific performance
+
+### Prompt Engineering
+Effective prompts should:
+- Provide clear context
+- Specify desired format
+- Include relevant examples
+- Set appropriate tone
+
+## Security Considerations
+
+1. **Authentication**: Implement JWT-based auth
+2. **Data Isolation**: Ensure users can only access their data
+3. **API Rate Limiting**: Prevent abuse
+4. **Input Validation**: Sanitize all user inputs
+
+## Performance Optimization
+
+- Cache frequently accessed embeddings
+- Use batch processing for documents
+- Implement connection pooling
+- Monitor and log performance metrics
+
+## Conclusion
+Building enterprise AI assistants requires careful consideration of architecture, security, and user experience.

@@ -1,0 +1,23 @@
+# Don't copy the database file
+jarvis.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Don't copy virtual environment
+venv/
+env/
+ENV/
+
+# Don't copy Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Don't copy environment file (use docker-compose env vars instead)
+.env
+
+# Don't copy IDE files
+.vscode/
+.idea/
